@@ -1,0 +1,127 @@
+#include <stdlib.h>
+
+struct Node {
+    int val;
+    struct Node* next;
+};
+
+typedef struct {
+    struct Node* head;
+} MyLinkedList;
+
+/* Create */
+MyLinkedList* myLinkedListCreate() {
+    MyLinkedList* list = malloc(sizeof(MyLinkedList));
+    list->head = NULL;
+    return list;
+}
+
+/* Get */
+int myLinkedListGet(MyLinkedList* obj, int index) {
+    struct Node* p = obj->head;
+
+    while (p != NULL && index > 0) {
+        p = p->next;
+        index--;
+    }
+
+    if (p == NULL)
+        return -1;
+
+    return p->val;
+}
+
+/* Add at Head */
+void myLinkedListAddAtHead(MyLinkedList* obj, int val) {
+    struct Node* newNode = malloc(sizeof(struct Node));
+
+    newNode->val = val;
+    newNode->next = obj->head;
+    obj->head = newNode;
+}
+
+/* Add at Tail */
+void myLinkedListAddAtTail(MyLinkedList* obj, int val) {
+    struct Node* newNode = malloc(sizeof(struct Node));
+
+    newNode->val = val;
+    newNode->next = NULL;
+
+    if (obj->head == NULL) {
+        obj->head = newNode;
+        return;
+    }
+
+    struct Node* p = obj->head;
+
+    while (p->next != NULL)
+        p = p->next;
+
+    p->next = newNode;
+}
+
+/* Add at Index */
+void myLinkedListAddAtIndex(MyLinkedList* obj, int index, int val) {
+
+    if (index == 0) {
+        myLinkedListAddAtHead(obj, val);
+        return;
+    }
+
+    struct Node* p = obj->head;
+
+    while (p != NULL && index > 1) {
+        p = p->next;
+        index--;
+    }
+
+    if (p == NULL)
+        return;
+
+    struct Node* newNode = malloc(sizeof(struct Node));
+
+    newNode->val = val;
+    newNode->next = p->next;
+    p->next = newNode;
+}
+
+/* Delete at Index */
+void myLinkedListDeleteAtIndex(MyLinkedList* obj, int index) {
+
+    if (obj->head == NULL)
+        return;
+
+    if (index == 0) {
+        struct Node* temp = obj->head;
+        obj->head = obj->head->next;
+        free(temp);
+        return;
+    }
+
+    struct Node* p = obj->head;
+
+    while (p->next != NULL && index > 1) {
+        p = p->next;
+        index--;
+    }
+
+    if (p->next == NULL)
+        return;
+
+    struct Node* temp = p->next;
+    p->next = temp->next;
+    free(temp);
+}
+
+/* Free */
+void myLinkedListFree(MyLinkedList* obj) {
+    struct Node* p = obj->head;
+
+    while (p != NULL) {
+        struct Node* temp = p;
+        p = p->next;
+        free(temp);
+    }
+
+    free(obj);
+}
