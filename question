@@ -1,0 +1,135 @@
+// QUESTION 1:-  PRINT NUMBERS FROM 1 TO N
+
+
+//#include <stdio.h>
+//void printNumbers(int n) {
+  //  if (n == 0) {
+    //    return;
+    //}
+    //printNumbers(n - 1);
+    //printf("%d ", n);
+//}
+
+//int main() {
+//    int N = 5;
+
+  //  printf("Numbers  %d: ", N);
+    //printNumbers(N);
+    //printf("\n");
+
+    //return 0;
+//}
+
+
+
+// QUESTION 2:- PRINT NUMBERS FROM N TO 1
+
+//#include <stdio.h>
+//void printDescending(int n) {
+//    if (n < 1) {
+  //      return;
+    //}
+    //printf("%d ", n);
+    //printDescending(n - 1);
+//}
+
+//int main() {
+  //  int N = 5;
+    
+    //printf("Output= %d: ", N);
+    //printDescending(N);
+    //printf("\n");
+    
+    //return 0;
+//}
+
+//QUESTION 3:- CALCULATE THE FACTORIAL OF N
+
+//#include <stdio.h>
+//int factorial(int n) {
+  //  if (n == 0) {
+    //return 1;
+    //}
+    //return n * factorial(n - 1);
+//}
+//int main() {
+  //  int N = 5;
+    //int result = factorial(N);
+    //printf("Factorial %d is %d\n", N, result);
+    //return 0;
+//}
+
+
+
+// QUESTION 5:- PRINT ALL EVEN NUMBERS FROM 1 TO N
+//#include <stdio.h>
+//void printEvens(int current, int n) {
+//    if (current > n) {
+  //  return;
+    //}
+    //if (current % 2 == 0) {
+//    printf("%d ", current);
+  //  }
+//    printEvens(current + 1, n);
+//}
+//int main() {
+  //  int N = 10;
+    //printEvens(1, N);
+//return 0;
+//}
+
+
+
+// QUESTION 6:- PRINT ALL ODD NUMBERS FROM 1 TO N
+
+//#include <stdio.h>
+//void printOdds(int current, int n) {
+  //  if (current > n) {
+    //return;
+//    }
+  //  if (current % 2 != 0) {
+//    printf("%d ", current);
+  //  }
+//    printOdds(current + 1, n);
+//}
+//int main() {
+  //  int N = 10;
+//    printOdds(1, N);
+//return 0;
+//}
+
+
+
+// QUESTION 7:- CALCULATE THE SUM FROM 1 TO N
+#include <stdio.h>
+
+int sum(int n)
+{
+    if (n == 0)
+        return 0;
+
+    return n + sum(n - 1);
+}
+
+int main()
+{
+    int n;
+    scanf("%d", &n);
+
+    printf("%d", sum(n));
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
