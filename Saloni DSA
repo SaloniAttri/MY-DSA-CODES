@@ -1,0 +1,14 @@
+#include <stdio.h>
+
+int main()
+{
+    int a;
+    float f;
+    char c[20],ch;
+   // scanf("%c%d%f",&ch,&a,&f);
+    scanf("%d%f %c%s",&a,&f,&ch,&c);
+  //  printf("%d%d%d%.2f%c",b,a,c,f,ch);
+  printf("character = %c integer = %d float = %f  string = %s",ch,a,f,c);
+
+    return 0;
+}
