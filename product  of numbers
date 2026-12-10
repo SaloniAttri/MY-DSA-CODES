@@ -1,0 +1,22 @@
+#include <stdio.h>
+int pro(int n) {
+    if (n == 0) {
+        return 0;
+    }
+    if (n < 10) {
+        return n;
+    }
+    return (n % 10) * pro(n / 10);
+}
+
+int main() {
+    int a, r;
+
+    printf("Enter a number: ");
+    scanf("%d", &a);
+
+    r = pro(a);
+
+    printf("Product of digits = %d\n", r);
+    return 0;
+}
