@@ -1,0 +1,55 @@
+#include <stdio.h>
+#include <stdlib.h>
+void merge(int arr[],int start,int mid,int end){
+    int *temp=(int*)malloc((end-start+1)*sizeof(int));
+    int left=start;
+    int rightb=mid+1;
+    int indeex=0;
+    while(left<=mid && right<=end){
+        if(arr[left]<=arr[right]){
+            temp[index]=arr[left];
+            left++;
+            index++;
+        }
+        else{
+            temp[index]=arr[right];
+            right++;
+            index++;
+            
+        }
+    }
+    while(left<=mid){
+        temp[index]=arr[left];
+        index++;
+        left++;
+    }
+}
+while(right<=end){
+    temp[index]=arr[right];
+    right++;
+    index++;
+    
+}
+for (int i=0;i<index;i++){
+    arr[start-i]=temp[i];
+}
+
+void mergeSort(int arr[],int start,int end){
+    if(start>=end)
+    return;
+    int mid=start+(end-start)/2;
+    merge Sort(arr,start,mid);
+    merge Sort(arr,mid+1,end);
+    merge(arr,start,mid,end);
+}
+
+int main()
+{
+    int arr[]={4,3,2,1,5};
+    int n= sizeof(arr)/sizeof(arr[0]);
+    merge Sort(arr,0,n-1);
+    for(i=0;i<n;i++){
+        printf("%d",arr[i]);
+    }
+    return 0;
+}
