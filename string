@@ -1,0 +1,13 @@
+#include <stdio.h>
+
+int main()
+{
+    char carname[] = "toyoto";
+    int length= sizeof(carname)/sizeof (carname[0]);
+    int i;
+    for (i=0;i<length;i++){
+        printf("%c\n",carname[i]);
+    }
+
+    return 0;
+}
