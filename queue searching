@@ -1,0 +1,20 @@
+#include <stdio.h>
+int q[]={10,20,30}, n=3;
+
+void search(int x)
+{
+    int i;
+    for(i=0;i<n;i++)
+        if(q[i]==x)
+        {
+            printf("Found");
+            return;
+        }
+    printf("Not Found");
+}
+
+int main()
+{
+    search(20);
+    return 0;
+}
